@@ -14,20 +14,20 @@
 <meta property="og:url" content="https://vggg.github.io/">
 <meta property="og:title" content="Vikram Godbole">
 <meta property="og:description" content="Projects I've built outside my day job, mostly with AI coding agents, and what I learned from each one.">
-<meta property="og:image" content="https://vggg.github.io/assets/og.png">
+<meta property="og:image" content="https://vggg.github.io/assets/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Vikram Godbole: things I build on my own time">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vikram Godbole">
 <meta name="twitter:description" content="Projects I've built outside my day job, mostly with AI coding agents, and what I learned from each one.">
-<meta name="twitter:image" content="https://vggg.github.io/assets/og.png">
+<meta name="twitter:image" content="https://vggg.github.io/assets/og.png?v=2">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 
@@ -48,7 +48,7 @@
 
   <section class="intro" id="top">
     <div class="wrap">
-      <img class="portrait" src="assets/vikram.jpg?v=2" alt="Vikram Godbole" width="400" height="400">
+      <img class="portrait" src="assets/vikram.jpg?v=3" alt="Vikram Godbole" width="400" height="400">
       <h1>Hi, I'm Vikram.</h1>
       <p>I've been writing software for a long time, and I still like building things more than talking about them. This page is where I keep the projects I work on outside my day job: what each one is, where it stands, and what I learned along the way.</p>
       <p>Lately that's mostly AI coding agents. I'm interested in getting them to build real things, and in how you keep them honest while they do it.</p>
@@ -61,13 +61,122 @@
 
       <ol class="timeline">
 
-        <li class="entry">
+        <li class="entry" id="presentable">
           <p class="when">Ongoing</p>
           <div class="body">
-            <h3>enCodr</h3>
-            <p>An idea I'm prototyping: keep a presentation's argument (the claims, the evidence, the ask) as structured source, and generate the slides for each audience from it, instead of rebuilding a deck by hand every time.</p>
+            <h3>presentable <a class="permalink" href="#presentable" aria-label="Link to presentable">#</a></h3>
+            <p>A pipeline that builds a slide deck from a brief and a folder of source notes, and then checks its own output. The deck is one structured file, and plain code turns it into HTML, PowerPoint and PDF. Every claim on a slide has to trace back to a line in the sources.</p>
             <p class="learned-label">What I learned</p>
-            <p>The model should propose and the application should decide. Plain code compiles the slides and repairs what it can on its own; a model only gets called when a specific check trips, and the budget for that call is set aside before it goes out. It's also my most structured agent build so far: agents write the code in sandboxes, and I approve every ticket before the next one starts.</p>
+            <p>The checks that helped most were the ones that look at the rendered slide: whether text overflows, whether boxes overlap, whether the contrast is readable. They did more for the decks than rewording prompts. A model never approves anything here. I approve the brief, the outline and the final deck. It also has gaps I know about: it still lets through decks with layout problems a person would spot at a glance.</p>
+            <details class="more">
+              <summary>How it works</summary>
+              <div class="more-body">
+                <h4>The short version</h4>
+                <figure class="arch">
+                  <button class="arch-open" type="button" aria-label="Open the presentable diagram full size">
+<svg viewBox="0 0 760 216" role="img" aria-labelledby="presentable-t presentable-d">
+<title id="presentable-t">presentable: how it works, at a high level</title>
+<desc id="presentable-d">I give it a brief and source notes and approve the brief and the outline. Models draft the deck as one spec. Plain code builds HTML, PowerPoint and PDF from the spec, measures the layout on the rendered slide and traces each claim back to a source line. I approve before the deck goes out in three formats.</desc>
+<defs><marker id="arw-presentable" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-family="Inter, system-ui, sans-serif" fill="currentColor">
+<text x="10" y="14" font-size="10" letter-spacing="1.5" opacity=".7" text-anchor="start">MODELS DRAFT, PLAIN CODE BUILDS AND CHECKS, I APPROVE</text>
+<rect x="10" y="52" width="112" height="48" rx="6" class="b"/>
+<text x="66.0" y="73.5" text-anchor="middle" font-size="10">Brief and notes</text>
+<text x="66.0" y="85.5" text-anchor="middle" font-size="9" opacity=".85">what I give it</text>
+<rect x="140" y="52" width="112" height="48" rx="6" class="b human"/>
+<text x="196.0" y="73.5" text-anchor="middle" font-size="10">Me: approve</text>
+<text x="196.0" y="85.5" text-anchor="middle" font-size="9" opacity=".85">the brief, the outline</text>
+<rect x="270" y="52" width="112" height="48" rx="6" class="b hl"/>
+<text x="326.0" y="73.5" text-anchor="middle" font-size="10">Models draft</text>
+<text x="326.0" y="85.5" text-anchor="middle" font-size="9" opacity=".85">the deck as one spec</text>
+<rect x="400" y="30" width="220" height="150" rx="10" class="loop"/>
+<text x="412" y="46" font-size="10" letter-spacing="1.5" opacity=".7" text-anchor="start">PLAIN CODE</text>
+<rect x="412" y="54" width="196" height="34" rx="6" class="b"/>
+<text x="510.0" y="68.5" text-anchor="middle" font-size="10">Build</text>
+<text x="510.0" y="80.5" text-anchor="middle" font-size="9" opacity=".85">HTML, PowerPoint and PDF from the spec</text>
+<rect x="412" y="96" width="196" height="34" rx="6" class="b"/>
+<text x="510.0" y="110.5" text-anchor="middle" font-size="10">Measure the layout</text>
+<text x="510.0" y="122.5" text-anchor="middle" font-size="9" opacity=".85">on the rendered slide</text>
+<rect x="412" y="138" width="196" height="34" rx="6" class="b"/>
+<text x="510.0" y="152.5" text-anchor="middle" font-size="10">Trace the claims</text>
+<text x="510.0" y="164.5" text-anchor="middle" font-size="9" opacity=".85">each one back to a source line</text>
+<rect x="638" y="52" width="112" height="48" rx="6" class="b human"/>
+<text x="694.0" y="73.5" text-anchor="middle" font-size="10">Me: approve</text>
+<text x="694.0" y="85.5" text-anchor="middle" font-size="9" opacity=".85">before it goes out</text>
+<rect x="638" y="132" width="112" height="48" rx="6" class="b"/>
+<text x="694.0" y="153.5" text-anchor="middle" font-size="10">Deck</text>
+<text x="694.0" y="165.5" text-anchor="middle" font-size="9" opacity=".85">three formats</text>
+<path d="M122 76H140" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".8" marker-end="url(#arw-presentable)"/>
+<path d="M252 76H270" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".8" marker-end="url(#arw-presentable)"/>
+<path d="M382 76H400" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".8" marker-end="url(#arw-presentable)"/>
+<path d="M620 76H638" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".8" marker-end="url(#arw-presentable)"/>
+<path d="M694 100V132" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".8" marker-end="url(#arw-presentable)"/>
+<text x="10" y="204" font-size="10" opacity=".85">Dashed boxes are me. A model can draft and give an opinion, and it cannot approve anything.</text>
+</g>
+</svg>
+<span class="arch-zoom" aria-hidden="true">Click to enlarge</span></button>
+                  <figcaption>Models write the draft. The building and checking is ordinary code I can read.</figcaption>
+                </figure>
+                <h4>Slides it has made</h4>
+                <p class="flow-note">These come from three decks it built: a marketing study of an outdoor brand, a plan for a product launch, and a school bus decision for a fictional district. The last one is a miss from a test deck. All are shown as rendered, with no hand editing.</p>
+                <div class="shots">
+                  <figure class="shot">
+                    <a href="assets/presentable-brand.jpg"><img src="assets/presentable-brand.jpg" alt="Title slide of a marketing strategy deck: Win teens by letting the mountain do the talking, over a generated photograph of climbers on a snowy ridge" width="1280" height="720" loading="lazy" decoding="async"></a>
+                    <figcaption>A title slide from a practice deck about a real outdoor brand, built from public sources. I have no connection to the brand. The photograph is generated and says so on the slide.</figcaption>
+                  </figure>
+                  <figure class="shot">
+                    <a href="assets/presentable-brand-stats.jpg"><img src="assets/presentable-brand-stats.jpg" alt="Slide with four large figures on which platforms teenagers use, three supporting points, a generated photograph and a sources footer" width="1280" height="720" loading="lazy" decoding="async"></a>
+                    <figcaption>Researched figures, each tagged as a fact, with the sources in the footer.</figcaption>
+                  </figure>
+                  <figure class="shot">
+                    <a href="assets/presentable-tree.jpg"><img src="assets/presentable-tree.jpg" alt="Slide with three rows of connected boxes: trade-off principles, one outcome with four branches, and leading signals to steer on" width="1280" height="720" loading="lazy" decoding="async"></a>
+                    <figcaption>A strategy slide: principles, an outcome tree and the early signals, drawn as three flows.</figcaption>
+                  </figure>
+                  <figure class="shot">
+                    <a href="assets/presentable-journey.jpg"><img src="assets/presentable-journey.jpg" alt="Slide with three rows of connected boxes: what the customer sees, the internal workflow behind it, and where it can break" width="1280" height="720" loading="lazy" decoding="async"></a>
+                    <figcaption>One journey shown three ways, including where it can break.</figcaption>
+                  </figure>
+                  <figure class="shot">
+                    <a href="assets/presentable-chart.jpg"><img src="assets/presentable-chart.jpg" alt="Slide comparing yearly fuel cost per bus, diesel against electric, as a bar chart with two supporting cards" width="1280" height="720" loading="lazy" decoding="async"></a>
+                    <figcaption>A chart built from researched figures, with the sources in the footer.</figcaption>
+                  </figure>
+                  <figure class="shot">
+                    <a href="assets/presentable-gaps.jpg"><img src="assets/presentable-gaps.jpg" alt="Slide titled Four evidence gaps need closing before the board votes, with four cards naming what the research did not find" width="1280" height="720" loading="lazy" decoding="async"></a>
+                    <figcaption>It says what the research did not find, instead of filling the gap.</figcaption>
+                  </figure>
+                  <figure class="shot">
+                    <a href="assets/presentable-gap.jpg"><img src="assets/presentable-gap.jpg" alt="Dark title slide where the last word of the headline overlaps the line beneath it" width="1280" height="720" loading="lazy" decoding="async"></a>
+                    <figcaption>A miss: the headline runs into the line under it.</figcaption>
+                  </figure>
+                </div>
+                <h4>Where it does well</h4>
+                <ul>
+                  <li>Sourcing. Each slide carries the source lines behind it, and a claim with no source has to be marked as an idea or an assumption.</li>
+                  <li>Saying what isn't done. The decks label things as planned, not built or not measured.</li>
+                  <li>One file, three formats. The HTML, PowerPoint and PDF come from the same file, so they don't drift apart.</li>
+                  <li>Short decks from good notes. Five or six slides from a folder of notes is where it is most reliable.</li>
+                </ul>
+                <h4>What I'd like it to do</h4>
+                <ul>
+                  <li>Catch what a person sees at a glance, like the headline above.</li>
+                  <li>Keep one picture style across a deck.</li>
+                  <li>Handle long decks as well as it handles short ones.</li>
+                  <li>Slide numbers, and control over the footer.</li>
+                  <li>Checked playback in PowerPoint and Keynote. So far I have only verified the HTML and PDF.</li>
+                </ul>
+                <p class="meta">Python, Playwright, Claude, Codex. Prototype, built by coding agents I direct.</p>
+              </div>
+            </details>
+          </div>
+        </li>
+
+        <li class="entry" id="encodr">
+          <p class="when">Closed</p>
+          <div class="body">
+            <h3>enCodr <a class="permalink" href="#encodr" aria-label="Link to enCodr">#</a></h3>
+            <p>An idea I prototyped: keep a presentation's argument (the claims, the evidence, the ask) as structured source, and generate the slides for each audience from it, instead of rebuilding a deck by hand every time. I've closed this one out. The slide work carries on in <a href="#presentable">presentable</a>, above.</p>
+            <p class="learned-label">What I learned</p>
+            <p>The model should propose and the application should decide. Plain code compiles the slides and repairs what it can on its own; a model only gets called when a specific check trips, and the budget for that call is set aside before it goes out. It was also my most structured agent build at the time: agents wrote the code in sandboxes, and I approved every ticket before the next one started.</p>
             <details class="more">
               <summary>How it's built</summary>
               <div class="more-body">
@@ -149,10 +258,10 @@
           </div>
         </li>
 
-        <li class="entry">
+        <li class="entry" id="claims-checker">
           <p class="when"><time datetime="2026-10">Oct 2026</time></p>
           <div class="body">
-            <h3>A claims checker for documents</h3>
+            <h3>A claims checker for documents <a class="permalink" href="#claims-checker" aria-label="Link to A claims checker for documents">#</a></h3>
             <p>Checks whether the claims in a document hold up against a set of sourced facts. Every verdict has to point at the fact it relied on.</p>
             <p class="learned-label">What I learned</p>
             <p>Let plain code do the judging. The language model only works out what a sentence is about; whether it's supported is decided by ordinary checks I can read. To test it, I set up a separate "adversary" that plants bad claims without being able to see the checker's code. Its first full run got two past me, which was the point. It now catches all 37 in its current test set, which is still small.</p>
@@ -233,10 +342,10 @@
           </div>
         </li>
 
-        <li class="entry">
+        <li class="entry" id="shuttler">
           <p class="when"><time datetime="2026-07">Jul</time> to <time datetime="2026-10">Oct 2026</time></p>
           <div class="body">
-            <h3>Shuttler</h3>
+            <h3>Shuttler <a class="permalink" href="#shuttler" aria-label="Link to Shuttler">#</a></h3>
             <p>Badminton analysis from a single phone video. It finds the rallies, tracks the shuttle and suggests something to work on.</p>
             <p class="learned-label">What I learned</p>
             <p>A phone on a tripod sees a lot less than you'd hope. My first approach, pure geometry, found none of 15 rallies on real footage from a hall full of courts, mostly because the shuttle is a few pixels wide or not visible at all. So I stopped looking for the shuttle and had a vision-language model read the players instead, zero-shot, with no badminton training data. It found 11. So I stopped trying to make it call everything: line calls and winners are left out, and the report says why. Since these are public halls, the blurring step blurs anyone it isn't sure about.</p>
@@ -341,10 +450,10 @@
           </div>
         </li>
 
-        <li class="entry">
+        <li class="entry" id="barony">
           <p class="when"><time datetime="2026-05">May 2026</time> on</p>
           <div class="body">
-            <h3>Barony</h3>
+            <h3>Barony <a class="permalink" href="#barony" aria-label="Link to Barony">#</a></h3>
             <p>An open-source tool for running a team of AI coding agents on one repo: who's allowed to do what, and a record of who did what.</p>
             <p class="learned-label">What I learned</p>
             <p>Writing rules down for agents is not the same as agents following them. When I audited one of my own agent teams, only about half of the written process was actually happening. So Barony blocks what it can before an agent acts, and it's upfront about which rules are only suggestions.</p>
@@ -415,10 +524,10 @@
           </div>
         </li>
 
-        <li class="entry">
+        <li class="entry" id="trellisiq">
           <p class="when"><time datetime="2026-05">May</time> to <time datetime="2026-06">Jun 2026</time></p>
           <div class="body">
-            <h3>TrellisIQ</h3>
+            <h3>TrellisIQ <a class="permalink" href="#trellisiq" aria-label="Link to TrellisIQ">#</a></h3>
             <p>A garden app. Photograph a plant and it identifies it, gives it a health score and suggests care, then keeps track of it over time.</p>
             <p class="learned-label">What I learned</p>
             <p>This was my first go at having a small team of agents (two developers, an analyst and a designer) build a whole product while I acted as product owner. They merged 204 pull requests in about five weeks. Speed was never the problem. Knowing what was actually finished was harder, and that's what got me interested in how you keep an agent team honest.</p>
@@ -527,10 +636,10 @@
           </div>
         </li>
 
-        <li class="entry">
+        <li class="entry" id="micro-drone">
           <p class="when">Earlier</p>
           <div class="body">
-            <h3>A micro-drone</h3>
+            <h3>A micro-drone <a class="permalink" href="#micro-drone" aria-label="Link to A micro-drone">#</a></h3>
             <p>A small drone I was teaching to navigate with onboard vision, in Python on PlutoX hardware. It flew and logged telemetry until the sensor module burned out. Parked until I replace it.</p>
           </div>
         </li>
@@ -601,6 +710,22 @@ document.querySelectorAll('.video-facade').forEach(function (b) {
   });
   dlg.querySelector('.lightbox-close').addEventListener('click', function () { dlg.close(); });
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
+(function () {
+  function openTarget() {
+    var el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el && el.classList.contains('entry')) el.scrollIntoView();
+  }
+  document.querySelectorAll('.permalink').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var url = location.origin + location.pathname + a.getAttribute('href');
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () {
+        a.textContent = 'link copied';
+        setTimeout(function () { a.textContent = '#'; }, 1600);
+      }, function () {});
+    });
+  });
+  window.addEventListener('load', openTarget);
 })();
 </script>
 
