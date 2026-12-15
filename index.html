@@ -170,7 +170,7 @@
         <h2>presentable</h2>
         <span class="badge badge-active">Ongoing · Private prototype</span>
       </div>
-      <p class="punchline"><strong>presentable</strong> builds a slide deck from a brief and a folder of notes, then checks its own output. Every claim on a slide has to trace back to a line in the sources.</p>
+      <p class="punchline"><strong>presentable</strong> builds a slide deck from a prompt and your notes, then checks its own output. Every claim on a slide has to trace back to a line in the sources.</p>
       <div class="carousel" role="group" aria-roledescription="carousel" aria-label="Sample slides presentable has made">
         <div class="car-track" tabindex="0">
           <figure class="slide">
@@ -214,10 +214,11 @@
       </div>
       <div class="lesson"><strong>What I learned:</strong> Checks that look at the rendered slide did more for the decks than rewording prompts.</div>
       <ul class="facts">
-        <li><b>19 of 19</b> claims sourced, on one brief</li>
-        <li><b>HTML, PowerPoint, PDF</b> from one file</li>
+        <li><b>29 of 32</b> checks met on four benchmark briefs</li>
+        <li><b>7 minutes</b> median, prompt to deck</li>
         <li><b>A person</b> approves, never a model</li>
       </ul>
+      <p><a href="presentable/poster/index.html">The one-page poster</a> · <a href="assets/presentable-poster.pdf">print version (PDF)</a></p>
       <details>
         <summary>How it works, benchmarks and current limits</summary>
         <figure class="inline-diagram">
@@ -277,11 +278,14 @@
           <li><strong>Who decides:</strong> A model never approves anything here. I approve the brief, the outline and the final deck.</li>
         </ul>
         <ul>
-          <li><strong>Where it holds up:</strong> Line-level sourcing on every slide; explicit labels for items that are planned, not built, or not measured; single-source compilation to HTML, PowerPoint, and PDF so formats do not drift apart. Most reliable today on focused five- or six-slide decks built from good notes.</li>
+          <li><strong>Where it holds up:</strong> Line-level sourcing on every slide; explicit labels for items that are planned, not built, or not measured; single-source compilation to HTML, PowerPoint, and PDF so formats do not drift apart. The benchmark decks run 8 to 13 slides; the default is 15.</li>
+          <li><strong>Four briefs on paid model APIs (2026-12-14):</strong> 29 of 32 acceptance checks met (8, 7, 7 and 7 of 8), with a median run of 7.0 minutes from prompt to deck. With the writer at a faster setting, three runs took 3.7 to 4.3 minutes with every check met.</li>
+          <li><strong>An outside benchmark, five tasks (2026-12-14):</strong> on five tasks from the DeepPresenter benchmark, each deck scored three times by a GPT-5.1 judge (1–5 scale), <code>presentable</code> averaged 3.67 on constraint, 4.46 on content and 4.75 on style. The constraint misses were tasks that asked for 4:3 slides, which it could not make. A day later, with 4:3 added, the same five tasks scored 5.00, 4.33 and 4.74. DeepPresenter's paper reports 4.90, 4.05 and 4.27, on other models; my judge scored one of its decks about half a point above its published figures, so the fair reading is the same range, not ahead.</li>
+          <li><strong>Runs as a service (2026-12-14):</strong> one container with a web page and an API. A 12-slide researched deck made from the page took 8.5 minutes and carried 53 sourced facts. Slides come as HTML, with PowerPoint and PDF exported on demand, in 16:9 or 4:3. It is not open to the public yet: sign-in and spending limits come first.</li>
           <li><strong>Head-to-head with DeepPresenter (2026-11-19, one brief, 31 sources):</strong> <code>presentable</code>'s deck was 454 words against 1,300, and 19 of its 19 claims traced to a source. A rough check of the other deck found about 30 supported, 28 unsupported and 132 not checkable, of 190. On external <code>PPTEval</code> (1–5 scale, mean of 5 slides), <code>presentable</code> scored 4.00 on content (vs. 4.20), 4.40 on design (vs. 4.00), and 4 on coherence (vs. 4). On <code>presentable</code>'s own scorer, it had 5 failed rows vs. 11, leading on Trust (5 of 6 vs. 1 of 4), Data display (2 of 2 vs. 0 of 1), and Type and theme (13 of 16 vs. 11 of 16). On the same 31-source brief, <code>presentable</code> also completed the run using roughly one-fifth the tokens in less than half the time.</li>
           <li><strong>Four briefs against freehand decks (2026-11-18, indicative):</strong> After a rich-media update, three briefs scored close to the freehand decks on my scorer: marketing 94% against 94% (up from 74%), executive decision 88% against 97% (up from 80%), and teaching 92% against 93% (up from 74%). The fourth, a data-heavy brief on world electricity, failed twice both before and after; the slides it left scored 90% against 98%. Craft on the three passing briefs dropped from 68 of 68 to 45 of 51.</li>
           <li><strong>Benchmark caveats:</strong> Every scorecard is a single vote from an advisory model scorer (92.6% agreement on 896 of 968 rows labelled by a stand-in agent, not me); the same agent wrote the briefs, freehand decks, and runs; and rubric row counts differed slightly between baseline and after.</li>
-          <li><strong>Current gaps:</strong> It still lets through some layout issues a person spots at a glance. Image style consistency across a deck and long-deck reliability need work. HTML and PDF are verified; native playback in PowerPoint and Keynote is not yet verified.</li>
+          <li><strong>Current gaps:</strong> Three of the 32 benchmark checks still fail. Long source documents slow a run to about 13 minutes. It still lets through some layout issues a person spots at a glance, and image style consistency across a deck needs work. HTML and PDF are verified; native playback in PowerPoint and Keynote is not yet verified.</li>
         </ul>
 
         <div class="sub-note">

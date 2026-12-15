@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>presentable: the poster · Vikram Godbole</title>
+<meta name="description" content="One page on presentable: slide decks that check their own output. What it is, how it was built, and what was measured.">
+<link rel="canonical" href="https://vggg.github.io/presentable/poster/">
+<meta property="og:site_name" content="Vikram Godbole">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vggg.github.io/presentable/poster/">
+<meta property="og:title" content="presentable: slide decks that check their own output">
+<meta property="og:description" content="One page: what it is, how it was built, and what was measured.">
+<meta property="og:image" content="https://vggg.github.io/assets/share/presentable.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark">
+<style>
+  :root {
+    --bg: #f7f6f2; --surface: #ffffff; --panel: #efede7; --ink: #15171b; --text: #3d424b; --muted: #5e6470;
+    --line: #e2dfd7; --line-strong: #cfcbc1;
+    --accent: #0d6b5e; --accent-strong: #0a5449; --accent-soft: #e2f0ec; --accent-ink: #ffffff; --band-sub: #cfe6e0;
+    --gate-bg: #e6f0fb; --gate-line: #8db4e3; --gate-ink: #1d4f91;
+    --s-before: #a3a8a4; --s-now: #0d6b5e; --s-pub: #6a4fa3;
+    --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1113; --surface: #181b1e; --panel: #1e2226; --ink: #f1efe9; --text: #cfd2d6; --muted: #9aa0a8;
+      --line: #2a2f34; --line-strong: #3a4046;
+      --accent: #4fc0ae; --accent-strong: #0a5449; --accent-soft: #15302b; --accent-ink: #ffffff; --band-sub: #cfe6e0;
+      --gate-bg: #17273b; --gate-line: #3f6699; --gate-ink: #a9c9f2;
+      --s-before: #6f7672; --s-now: #4fc0ae; --s-pub: #a48be0;
+      color-scheme: dark;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 var(--sans); }
+  a { color: inherit; }
+  .bar { max-width: 1152px; margin: 0 auto; padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; font-size: 14px; color: var(--muted); }
+  .bar a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .bar a:hover { text-decoration: underline; }
+
+  .poster { max-width: 1152px; margin: 0 auto 40px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; }
+  .band { background: var(--accent-strong); color: var(--accent-ink); padding: 34px 44px 30px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: end; }
+  .kicker { font: 600 13px/1.2 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--band-sub); margin: 0 0 14px; }
+  h1 { font: 600 58px/1.02 var(--serif); letter-spacing: -.015em; margin: 0 0 16px; text-wrap: balance; }
+  .stand { font-size: 18.5px; line-height: 1.45; margin: 0; max-width: 46em; color: #eef6f4; }
+  .by { display: flex; align-items: center; gap: 14px; }
+  .by img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; border: 2px solid rgba(255,255,255,.55); }
+  .by b { display: block; font: 600 19px/1.2 var(--serif); }
+  .by span { display: block; font-size: 13.5px; color: var(--band-sub); line-height: 1.35; margin-top: 3px; }
+
+  .body { padding: 26px 44px 30px; display: flex; flex-direction: column; gap: 26px; flex: 1; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--bg); }
+  .stat { padding: 18px 20px 16px; border-left: 1px solid var(--line-strong); }
+  .stat:first-child { border-left: 0; }
+  .stat b { display: block; font: 600 46px/1 var(--serif); color: var(--ink); letter-spacing: -.01em; font-variant-numeric: lining-nums; }
+  .stat b small { font-size: 22px; font-weight: 500; color: var(--muted); }
+  .stat span { display: block; margin-top: 9px; font-size: 14px; line-height: 1.4; }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 34px; }
+  h2 { font: 600 13px/1.2 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--accent); }
+  h3 { font: 600 25px/1.15 var(--serif); color: var(--ink); margin: 0 0 10px; text-wrap: balance; }
+  p { margin: 0 0 10px; }
+  ul.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+  ul.plain li { padding-left: 16px; position: relative; }
+  ul.plain li::before { content: ""; position: absolute; left: 0; top: .62em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+  ul.plain b, p b { color: var(--ink); }
+
+  .diagram { margin: 14px 0 0; }
+  .diagram svg { width: 100%; height: auto; display: block; }
+  .d-box { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.2; }
+  .d-code { fill: var(--panel); stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; }
+  .d-gate { fill: var(--gate-bg); stroke: var(--gate-line); stroke-width: 1.4; }
+  .d-t { fill: var(--ink); font: 600 12px var(--sans); }
+  .d-s { fill: var(--text); font: 11.5px var(--sans); }
+  .d-g { fill: var(--gate-ink); font: 700 12px var(--sans); }
+  .d-gs { fill: var(--gate-ink); font: 11.5px var(--sans); }
+  .d-cap { fill: var(--muted); font: 700 10.5px var(--mono); letter-spacing: .08em; }
+  .d-line { stroke: var(--muted); stroke-width: 1.4; fill: none; }
+  .d-back { stroke: var(--accent); stroke-width: 1.4; fill: none; stroke-dasharray: 5 3; }
+  .d-bt { fill: var(--accent); font: 600 11px var(--sans); }
+  .d-head { fill: var(--muted); }
+  .d-headb { fill: var(--accent); }
+
+  .numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .numbers div { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; font-size: 12.5px; line-height: 1.3; }
+  .numbers b { display: block; font: 600 21px/1.1 var(--serif); color: var(--ink); }
+
+  .slides { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .slides figure { margin: 0; }
+  .slides img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--panel); }
+  .slides figcaption { font-size: 12.5px; line-height: 1.35; color: var(--muted); margin-top: 6px; }
+
+  .chart { display: grid; gap: 12px; margin: 4px 0 10px; }
+  .grp { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 10px; align-items: center; }
+  .grp > span { font-weight: 600; color: var(--ink); font-size: 14px; }
+  .bars { display: grid; gap: 3px; }
+  .b { display: flex; align-items: center; gap: 8px; height: 17px; }
+  .b i { display: block; height: 100%; border-radius: 0 4px 4px 0; }
+  .b em { font: 600 12.5px var(--sans); font-style: normal; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .b em small { font-weight: 400; color: var(--muted); font-size: 12px; }
+  .before i { background: var(--s-before); } .now i { background: var(--s-now); } .pub i { background: var(--s-pub); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; margin: 0 0 10px; }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; background: var(--c); }
+  .note { font-size: 12.5px; line-height: 1.45; color: var(--muted); margin: 0; }
+
+  ol.lessons { list-style: none; counter-reset: l; margin: 0; padding: 0; display: grid; gap: 13px; }
+  ol.lessons li { counter-increment: l; padding-left: 40px; position: relative; }
+  ol.lessons li::before { content: counter(l); position: absolute; left: 0; top: 1px; width: 27px; height: 27px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font: 700 14px/27px var(--sans); text-align: center; }
+  ol.lessons b { display: block; color: var(--ink); font: 600 17.5px/1.25 var(--serif); margin-bottom: 2px; }
+
+  .foot { margin-top: auto; border-top: 1px solid var(--line-strong); padding-top: 14px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 34px; font-size: 13px; line-height: 1.45; }
+  .foot b { color: var(--ink); }
+  .foot .links { text-align: right; color: var(--muted); }
+  .foot .links a { color: var(--accent); font-weight: 600; text-decoration: none; }
+
+  @media screen and (max-width: 900px) {
+    .band { grid-template-columns: 1fr; padding: 26px 20px 24px; }
+    h1 { font-size: 40px; }
+    .stand { font-size: 16.5px; }
+    .body { padding: 20px 20px 24px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(3) { border-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line-strong); }
+    .cols, .foot { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .foot .links { text-align: left; }
+    .slides, .numbers { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  }
+  @media screen and (max-width: 480px) {
+    .poster { border-left: 0; border-right: 0; }
+    .band { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+    .body { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+    h1 { font-size: 33px; }
+    .stat b { font-size: 36px; }
+    .diagram { overflow-x: auto; }
+    .diagram svg { min-width: 560px; }
+  }
+
+  /* Print: one 24 x 36 inch sheet. The poster is laid out 1152 x 1728 and doubled. */
+  @page { size: 24in 36in; margin: 0; }
+  @media print {
+    :root { --bg: #f7f6f2; --surface: #ffffff; --panel: #efede7; --ink: #15171b; --text: #3d424b; --muted: #5e6470; --line: #e2dfd7; --line-strong: #cfcbc1; --accent: #0d6b5e; --accent-soft: #e2f0ec; --gate-bg: #e6f0fb; --gate-line: #8db4e3; --gate-ink: #1d4f91; --s-before: #a3a8a4; --s-now: #0d6b5e; --s-pub: #6a4fa3; color-scheme: light; }
+    html, body { background: #fff; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .bar { display: none; }
+    .poster { zoom: 2; width: 1152px; height: 1728px; max-width: none; margin: 0; border: 0; overflow: hidden; }
+    .body { gap: 0; justify-content: space-between; }
+    .band { padding: 28px 44px 24px; }
+    h1 { font-size: 54px; margin-bottom: 12px; }
+    .body { padding: 22px 44px 22px; }
+    .stat { padding: 14px 20px 13px; }
+    ul.plain { gap: 6px; }
+    .b { height: 15px; }
+    .chart { gap: 9px; }
+    .diagram { margin-top: 8px; }
+    .foot { margin-top: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="/#presentable">&larr; Back to projects</a>
+  <a href="/assets/presentable-poster.pdf">Print version (PDF, 24 &times; 36 in)</a>
+</div>
+
+<main class="poster">
+  <header class="band">
+    <div>
+      <p class="kicker">presentable &middot; private prototype &middot; December 2026</p>
+      <h1>Slide decks that check their own output</h1>
+      <p class="stand">Give it a prompt and your notes. Models draft the deck. Ordinary code builds it, measures every rendered slide and traces every claim to a line in the sources. A person approves the plan. I designed the system and directed a team of AI coding agents to build it in five weeks.</p>
+    </div>
+    <div class="by">
+      <img src="../../assets/VikramHeadShotNoMoustache.jpg" alt="Vikram Godbole" onerror="this.style.display='none';">
+      <div><b>Vikram Godbole</b><span>Engineering executive<br>who still builds</span></div>
+    </div>
+  </header>
+
+  <div class="body">
+    <section class="stats" aria-label="Headline results">
+      <div class="stat"><b>29 <small>of 32</small></b><span>acceptance checks met across four benchmark briefs, on paid model APIs</span></div>
+      <div class="stat"><b>7 <small>min</small></b><span>median run, prompt to finished deck. About 4 min at a faster writer setting.</span></div>
+      <div class="stat"><b>5.00 <small>of 5</small></b><span>on stated constraints, five tasks from an outside benchmark. It was 3.67 a day earlier.</span></div>
+      <div class="stat"><b>5,675</b><span>automated tests run before every merge, with 99 written decision records behind them</span></div>
+    </section>
+
+    <div class="cols">
+      <section>
+        <h2>The design decision</h2>
+        <h3>A model writes. Code checks. A person decides.</h3>
+        <p>A deck written by a model looks finished whether or not it is right. So nothing a model says about its own work counts here.</p>
+        <ul class="plain">
+          <li><b>Code measures the rendered slide:</b> text that overflows, overlaps or lacks contrast fails the run.</li>
+          <li><b>Code traces every claim</b> to a line in the sources. A figure with no source does not ship.</li>
+          <li><b>A failed check goes back</b> to the stage that caused it, a fixed number of times. Then the run stops and says why.</li>
+          <li><b>A person approves the plan</b> every run follows. A model never approves anything.</li>
+        </ul>
+        <figure class="diagram">
+          <svg viewBox="0 0 640 176" role="img" aria-label="Pipeline: a prompt and sources go to a plan a person approved, models draft, code builds and checks, failed checks return to the stage that caused them, and a checked deck comes out">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="d-head" d="M0 1 L10 5 L0 9z"/></marker>
+              <marker id="ab" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="d-headb" d="M0 1 L10 5 L0 9z"/></marker>
+            </defs>
+            <rect class="d-box" x="2" y="42" width="96" height="62" rx="6"/>
+            <text class="d-t" x="50" y="69" text-anchor="middle">Prompt</text>
+            <text class="d-s" x="50" y="86" text-anchor="middle">and sources</text>
+            <line class="d-line" x1="98" y1="73" x2="116" y2="73" marker-end="url(#ah)"/>
+
+            <rect class="d-gate" x="119" y="38" width="104" height="70" rx="6"/>
+            <text class="d-g" x="171" y="62" text-anchor="middle">A person</text>
+            <text class="d-gs" x="171" y="79" text-anchor="middle">approved the</text>
+            <text class="d-gs" x="171" y="95" text-anchor="middle">plan it follows</text>
+            <line class="d-line" x1="223" y1="73" x2="241" y2="73" marker-end="url(#ah)"/>
+
+            <rect class="d-box" x="244" y="42" width="104" height="62" rx="6"/>
+            <text class="d-t" x="296" y="64" text-anchor="middle">Models draft</text>
+            <text class="d-s" x="296" y="80" text-anchor="middle">text, design,</text>
+            <text class="d-s" x="296" y="95" text-anchor="middle">pictures</text>
+            <line class="d-line" x1="348" y1="73" x2="366" y2="73" marker-end="url(#ah)"/>
+
+            <rect class="d-code" x="369" y="6" width="166" height="134" rx="8"/>
+            <text class="d-cap" x="452" y="23" text-anchor="middle">ORDINARY CODE</text>
+            <rect class="d-box" x="379" y="31" width="146" height="29" rx="4"/>
+            <text class="d-s" x="452" y="50" text-anchor="middle">Build the slides</text>
+            <rect class="d-box" x="379" y="66" width="146" height="29" rx="4"/>
+            <text class="d-s" x="452" y="85" text-anchor="middle">Measure rendered layout</text>
+            <rect class="d-box" x="379" y="101" width="146" height="29" rx="4"/>
+            <text class="d-s" x="452" y="120" text-anchor="middle">Trace claims to sources</text>
+            <line class="d-line" x1="535" y1="73" x2="553" y2="73" marker-end="url(#ah)"/>
+
+            <rect class="d-box" x="556" y="42" width="82" height="62" rx="6"/>
+            <text class="d-t" x="597" y="69" text-anchor="middle">Checked</text>
+            <text class="d-s" x="597" y="86" text-anchor="middle">deck</text>
+
+            <path class="d-back" d="M452 140 V160 H296 V108" marker-end="url(#ab)"/>
+            <text class="d-bt" x="374" y="173" text-anchor="middle">a failed check returns, with the reason</text>
+          </svg>
+        </figure>
+      </section>
+
+      <section>
+        <h2>How I ran the build</h2>
+        <h3>Like an engineering organisation, with agents as the team</h3>
+        <ul class="plain">
+          <li><b>Plans before code.</b> Each stage had a written work order with acceptance tests. I approved it before work began.</li>
+          <li><b>One builds, another reviews, I merge.</b> Routine work went to cheaper models. Design and review stayed on the strongest.</li>
+          <li><b>Tests are never weakened to pass.</b> Work that is blocked is recorded as blocked.</li>
+          <li><b>Every decision is written down,</b> with the option it rejected.</li>
+          <li><b>Results are published with their caveats,</b> including the ones that do not flatter.</li>
+        </ul>
+        <div class="numbers">
+          <div><b>5</b>weeks</div>
+          <div><b>952</b>commits</div>
+          <div><b>63k</b>lines of product code</div>
+          <div><b>64k</b>lines of tests</div>
+        </div>
+      </section>
+    </div>
+
+    <section>
+      <h2>What it makes</h2>
+      <div class="slides">
+        <figure><img src="../../assets/presentable-slide-6.png" alt="Slide with four large figures on which platforms teenagers use, with a sources footer" onerror="this.closest('figure').style.display='none';"><figcaption>Researched figures, each tagged as a fact, with sources in the footer.</figcaption></figure>
+        <figure><img src="../../assets/presentable-slide-5.png" alt="Slide comparing yearly fuel cost per bus, diesel against electric, as a bar chart" onerror="this.closest('figure').style.display='none';"><figcaption>A chart built from researched figures, for a fictional school district.</figcaption></figure>
+        <figure><img src="../../assets/presentable-slide-7.png" alt="Slide naming four evidence gaps to close before a board votes" onerror="this.closest('figure').style.display='none';"><figcaption>It says what the research did not find, instead of filling the gap.</figcaption></figure>
+        <figure><img src="../../assets/presentable-slide-1.png" alt="Dark slide titled Rama lives within, beside a generated painting of Hanuman" onerror="this.closest('figure').style.display='none';"><figcaption>A picture deck. The painting was generated for it and is labelled as generated.</figcaption></figure>
+      </div>
+    </section>
+
+    <div class="cols">
+      <section>
+        <h2>Measured against an outside benchmark</h2>
+        <h3>Same range as a published research system, and now meeting every stated constraint</h3>
+        <p class="legend"><span style="--c: var(--s-before)">presentable, first run</span><span style="--c: var(--s-now)">presentable, a day later</span><span style="--c: var(--s-pub)">DeepPresenter, as published</span></p>
+        <div class="chart" role="img" aria-label="Scores from 1 to 5. Constraint: 3.67 first run, 5.00 a day later, 4.90 published. Content: 4.46, 4.33, 4.05. Style: 4.75, 4.74, 4.27.">
+          <div class="grp"><span>Constraint</span><div class="bars">
+            <div class="b before"><i style="width: 55.1%"></i><em>3.67</em></div>
+            <div class="b now"><i style="width: 75%"></i><em>5.00</em></div>
+            <div class="b pub"><i style="width: 73.5%"></i><em>4.90</em></div></div></div>
+          <div class="grp"><span>Content</span><div class="bars">
+            <div class="b before"><i style="width: 66.9%"></i><em>4.46</em></div>
+            <div class="b now"><i style="width: 65%"></i><em>4.33</em></div>
+            <div class="b pub"><i style="width: 60.8%"></i><em>4.05</em></div></div></div>
+          <div class="grp"><span>Style</span><div class="bars">
+            <div class="b before"><i style="width: 71.3%"></i><em>4.75</em></div>
+            <div class="b now"><i style="width: 71.1%"></i><em>4.74</em></div>
+            <div class="b pub"><i style="width: 64.1%"></i><em>4.27</em></div></div></div>
+        </div>
+        <p class="note">Five tasks from the DeepPresenter benchmark; each deck scored three times by a GPT-5.1 judge, on a 1 to 5 scale. The published row is from that system's own paper, on other models. My judge scored one of its decks about half a point above its published figures, so the fair reading is <b>the same range, not ahead</b>.</p>
+      </section>
+
+      <section>
+        <h2>What I learned</h2>
+        <ol class="lessons">
+          <li><b>Check the output, not the prompt.</b>Checks on the rendered slide improved the decks more than any rewording of prompts.</li>
+          <li><b>An outside benchmark finds what your own cannot.</b>Five outside tasks exposed a slide shape my own briefs never asked for. It was fixed in a day: 3.67 to 5.00.</li>
+          <li><b>Speed is a setting to measure.</b>One writer setting took runs from 7 minutes to about 4, with every check still met on three runs.</li>
+        </ol>
+      </section>
+    </div>
+
+    <footer class="foot">
+      <div><b>Not finished:</b> it is not open to the public yet, because sign-in and spending limits come first. Long source documents slow a run to about 13 minutes. Three of the 32 benchmark checks still fail. Playback in PowerPoint and Keynote is not yet verified.</div>
+      <div class="links"><a href="https://vggg.github.io/#presentable">vggg.github.io</a> &middot; <a href="https://www.linkedin.com/in/vikramgodbole/">linkedin.com/in/vikramgodbole</a><br>Figures as of 14 December 2026.</div>
+    </footer>
+  </div>
+</main>
+</body>
+</html>
