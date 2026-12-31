@@ -72,6 +72,9 @@
 
     /* Carousel: swipe or scroll works without script; the buttons need it. */
     .carousel { margin: 0 0 0.4rem; }
+    .cta { display: inline-block; background: var(--accent); color: #fff; font-weight: 650; padding: 0.6rem 1.15rem; border-radius: 999px; border-bottom: 0; }
+    .cta:hover { opacity: 0.88; border-bottom: 0; }
+    .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.1rem; margin: 0.4rem 0 0.9rem; }
     .film { margin: 1rem 0 0.4rem; }
     .film video { width: 100%; aspect-ratio: 16 / 9; display: block; border-radius: 10px; border: 1px solid var(--border); background: #000; }
     .film figcaption { font-size: 0.82rem; color: var(--muted, #666); margin-top: 0.4rem; }
@@ -221,6 +224,7 @@
         <li><b>7 minutes</b> median, prompt to deck</li>
         <li><b>A person</b> approves, never a model</li>
       </ul>
+      <p class="cta-row"><a class="cta" href="https://presentable-showcase.vercel.app/">See 12 example decks &rarr;</a> <span>Each with its request, what the checks found, and what they missed.</span></p>
       <p><a href="presentable/poster/index.html">The one-page poster</a> · <a href="assets/presentable-poster.pdf">print version (PDF)</a></p>
       <details>
         <summary>How it works, benchmarks and current limits</summary>
@@ -284,7 +288,7 @@
           <li><strong>Where it holds up:</strong> Line-level sourcing on every slide; explicit labels for items that are planned, not built, or not measured; single-source compilation to HTML, PowerPoint, and PDF so formats do not drift apart. The benchmark decks run 8 to 13 slides; the default is 15.</li>
           <li><strong>How every build went (2026-12-31):</strong> I counted all 87 builds from 10 to 31 December, not only the good ones. Half finished within 6.0 minutes, and the slowest tenth took 16.9 minutes or more, against a target of 15 at most. 14 of the 87 failed. The writing step is the weak one: its first draft passed the checks in 3 of 85 builds, and it was sent back about twice per build.</li>
           <li><strong>The reviewing model, checked (2026-12-31):</strong> a second model looks at a picture of every finished slide. A stronger model read 12 decks (88 slides) independently and found 16 slides with faults; the reviewer had caught 3 of them. Its verdict also changes nothing yet: it found a fault in 52 of 73 builds, and all 52 still went out as passing. The next step is a test with planted faults, so the reviewer gets a measured catch rate before anything relies on it.</li>
-          <li><strong>A showcase of example decks (2026-12-31):</strong> 12 decks, each shown with the exact request behind it, what its checks found, and the faults I see that the checks missed. It is built and not yet public.</li>
+          <li><strong>A showcase of example decks (2026-12-31):</strong> 12 decks, each shown with the exact request behind it, what its checks found, and the faults I see that the checks missed. It is <a href="https://presentable-showcase.vercel.app/">live</a> as static pages hosted on Vercel.</li>
           <li><strong>Four briefs on paid model APIs (2026-12-14):</strong> 29 of 32 acceptance checks met (8, 7, 7 and 7 of 8), with a median run of 7.0 minutes from prompt to deck. With the writer at a faster setting, three runs took 3.7 to 4.3 minutes with every check met.</li>
           <li><strong>An outside benchmark, five tasks (2026-12-14):</strong> on five tasks from the DeepPresenter benchmark, each deck scored three times by a GPT-5.1 judge (1–5 scale), <code>presentable</code> averaged 3.67 on constraint, 4.46 on content and 4.75 on style. The constraint misses were tasks that asked for 4:3 slides, which it could not make. A day later, with 4:3 added, the same five tasks scored 5.00, 4.33 and 4.74. DeepPresenter's paper reports 4.90, 4.05 and 4.27, on other models; my judge scored one of its decks about half a point above its published figures, so the fair reading is the same range, not ahead.</li>
           <li><strong>Runs as a service (2026-12-14):</strong> one container with a web page and an API. A 12-slide researched deck made from the page took 8.5 minutes and carried 53 sourced facts. Slides come as HTML, with PowerPoint and PDF exported on demand, in 16:9 or 4:3. It is not open to the public yet: sign-in and spending limits come first.</li>
