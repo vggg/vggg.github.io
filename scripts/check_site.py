@@ -185,6 +185,12 @@ def main():
     if strict:
         used = set(page.refs) | SHARE_SOURCES
         used |= set(re.findall(r"assets/[\w./-]+", raw))
+        for base, dirs, files in os.walk(ROOT):      # other pages (the poster) use assets too
+            dirs[:] = [d for d in dirs if not d.startswith(".")]
+            for name in files:
+                if name.endswith(".html") and os.path.join(base, name) != os.path.join(ROOT, "index.html"):
+                    with open(os.path.join(base, name), encoding="utf-8") as fh:
+                        used |= set(re.findall(r"assets/[\w./-]+", fh.read()))
         for base, _, files in os.walk(os.path.join(ROOT, "assets")):
             for name in files:
                 rel = os.path.relpath(os.path.join(base, name), ROOT)
