@@ -298,8 +298,12 @@
         <span class="badge">May 2026 on · Open source (MIT)</span>
       </div>
       <p class="punchline"><strong>Barony</strong> is an open-source tool for running a team of AI coding agents on one repository: who may do what, and a record of who did what.</p>
-      <div class="carousel" role="group" aria-roledescription="carousel" aria-label="Barony diagram">
+      <div class="carousel" role="group" aria-roledescription="carousel" aria-label="Barony film and diagram">
         <div class="car-track" tabindex="0">
+          <figure class="slide">
+            <div class="frame"><video controls preload="none" playsinline aria-label="Film: Barony in 30 seconds" poster="assets/films/barony.jpg" src="assets/films/barony.mp4"></video></div>
+            <figcaption>Barony in 30 seconds: a denied push refused before the tool runs, and every rule labelled enforced or instructed.</figcaption>
+          </figure>
           <figure class="slide">
             <button type="button" class="frame diagram zoom" aria-label="Open this diagram full size"><svg viewBox="0 0 760 276" role="img" aria-labelledby="barony-t barony-d">
 <title id="barony-t">Barony architecture</title>
@@ -346,6 +350,11 @@
 </svg></button>
             <figcaption>Where the runtime has a hook, the guard blocks a denied action before it runs. Rules it cannot block are labelled as instructions only.</figcaption>
           </figure>
+        </div>
+        <div class="car-nav">
+          <button type="button" class="car-prev" aria-label="Previous slide">&lsaquo;</button>
+          <span class="car-count" aria-live="polite">1 / 2</span>
+          <button type="button" class="car-next" aria-label="Next slide">&rsaquo;</button>
         </div>
       </div>
       <div class="lesson"><strong>What I learned:</strong> Writing rules down for agents is not the same as agents following them, so Barony says which rules it enforces and which are only instructions.</div>
